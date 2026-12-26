@@ -1,14 +1,89 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>slpd.club</title>
-<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(1000px 600px at 50% -10%,#3b2a6b,#14101f 60%);color:#f2efff;padding:48px 20px 64px}main{max-width:860px;margin:0 auto}h1{font-size:44px;margin:0}.sub{color:#b9aede;margin:10px 0 36px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}a.card{display:block;text-decoration:none;color:inherit;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px;transition:.18s}a.card:hover{transform:translateY(-3px);background:rgba(255,255,255,.11)}.emoji{font-size:30px}.name{font-size:20px;font-weight:700;margin:12px 0 6px}.desc{color:#b9aede;font-size:14px}.host{color:#8f7fd0;font-size:13px;margin-top:14px}footer{color:#776fa0;font-size:13px;margin-top:40px}</style></head>
-<body><main><h1>slpd.club</h1><p class="sub">YZG754 的小站合集，点卡片直接跳</p><div class="grid">
-<a class="card" href="https://pvp.slpd.club/"><div class="emoji">⚔️</div><div class="name">角色大乱斗</div><div class="desc">斗蛐蛐、PvE远征、沙盒</div><div class="host">pvp.slpd.club</div></a>
-<a class="card" href="https://pk.slpd.club/"><div class="emoji">🏮</div><div class="name">灯市对决</div><div class="desc">3v3车轮战格斗</div><div class="host">pk.slpd.club</div></a>
-<a class="card" href="https://star.slpd.club/"><div class="emoji">⭐</div><div class="name">星灯决</div><div class="desc">焰霜雷元素对战</div><div class="host">star.slpd.club</div></a>
-<a class="card" href="https://card.slpd.club/"><div class="emoji">🌌</div><div class="name">星轨天门</div><div class="desc">新上线的卡牌站</div><div class="host">card.slpd.club</div></a>
-<a class="card" href="http://zyj.slpd.club/metroline-15/"><div class="emoji">🚇</div><div class="name">十五号线大冒险</div><div class="desc">地铁线探索冒险</div><div class="host">zyj.slpd.club/metroline-15</div></a>
-<a class="card" href="https://gal.slpd.club/"><div class="emoji">🌸</div><div class="name">学院路物语</div><div class="desc">校园 galgame 原版</div><div class="host">gal.slpd.club</div></a>
-<a class="card" href="https://aigal.slpd.club/"><div class="emoji">💬</div><div class="name">学院路物语 AI版</div><div class="desc">AI驱动剧情</div><div class="host">aigal.slpd.club</div></a>
-<a class="card" href="https://board.slpd.club/"><div class="emoji">🖊️</div><div class="name">墨知</div><div class="desc">AI助学白板</div><div class="host">board.slpd.club</div></a>
-<a class="card" href="https://sky.slpd.club/"><div class="emoji">☁️</div><div class="name">天空</div><div class="desc">3D滚动天空</div><div class="host">sky.slpd.club</div></a>
-</div><footer>slpd.club · 不负此行，终抵群星</footer></main></body></html>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Noto+Serif+SC:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#090c13;--paper:#e8e3d6;--mute:#8d8a84;--gold:#c2a46d;--line:#e8e3d61f}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font:300 16px/1.7 "Noto Serif SC","Songti SC",serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 60% at 75% 25%,#1a2440aa,transparent),radial-gradient(60% 50% at 10% 90%,#2a1f1a88,transparent)}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.wrap{max-width:1120px;margin:auto;padding:0 28px}
+header{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);font-size:14px}
+header b{font:500 22px "Cormorant Garamond",serif}
+header nav a{margin-left:28px;color:var(--mute);transition:color .4s}
+header nav a:hover{color:var(--gold)}
+.hero{min-height:calc(100vh - 82px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));align-items:center;gap:40px;padding:40px 0}
+h1{font:300 clamp(64px,10vw,128px)/1 "Cormorant Garamond",serif;letter-spacing:-.02em;animation:up 1.6s cubic-bezier(.2,.7,.1,1) backwards}
+.motto{font-size:20px;letter-spacing:.35em;margin:24px 0 56px;color:var(--gold);animation:up 1.6s .2s backwards}
+#clock{font:300 56px/1.1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums tabular-nums}
+#date{color:var(--mute);font-size:14px}
+@keyframes up{from{opacity:0;transform:translateY(30px);filter:blur(8px)}}
+.chart{position:relative;width:min(100%,520px);aspect-ratio:1;margin:auto;animation:up 2s .3s backwards}
+.chart svg{width:100%;height:100%;fill:none;stroke:var(--paper)}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.8s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ticks{transform-origin:250px 250px;animation:turn 240s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.star{position:absolute;width:32px;height:32px;margin:-16px;display:grid;place-items:center}
+.star::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--paper);box-shadow:0 0 12px 3px #c2a46d99;transition:.4s}
+.star::after{content:"";position:absolute;inset:3px;border:1px solid var(--gold);border-radius:50%;opacity:0;scale:.3;transition:.4s}
+.star:hover::after,.star:focus-visible::after,.star.on::after{opacity:1;scale:1}
+.star span{position:absolute;top:30px;white-space:nowrap;font-size:13px;opacity:0;transition:.4s;pointer-events:none}
+.star:hover span,.star:focus-visible span,.star.on span{opacity:1}
+h2{font-weight:300;font-size:30px;letter-spacing:.2em;padding:100px 0 30px;border-bottom:1px solid var(--line)}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;align-items:center;gap:20px;padding:30px 8px;border-bottom:1px solid var(--line);opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s,padding .5s cubic-bezier(.2,.7,.1,1)}
+.row.in{opacity:1;transform:none}
+.row::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#c2a46d1f,transparent);transform-origin:left;scale:0 1;transition:scale .7s cubic-bezier(.2,.7,.1,1)}
+.row::after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:1px;background:var(--gold);transform-origin:left;scale:0 1;transition:scale .7s}
+.row:hover,.row:focus-visible{padding-left:28px}
+.row:hover::before,.row:hover::after,.row:focus-visible::before,.row:focus-visible::after{scale:1 1}
+.row strong{font-weight:500;font-size:clamp(20px,3vw,30px)}
+.row em{font-style:normal;color:var(--mute);font-size:14px}
+.row small{font:italic 300 17px "Cormorant Garamond",serif;color:var(--gold)}
+footer{text-align:center;color:var(--mute);font-size:13px;letter-spacing:.3em;padding:90px 0 40px}
+@media(max-width:700px){.row{grid-template-columns:1fr}.row{gap:2px}.hero{text-align:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}html{scroll-behavior:auto}}
+</style></head>
+<body><canvas id="sky"></canvas><div class="wrap">
+<header><b>slpd.club</b><nav><a href="#sites">我的小站</a></nav></header>
+<section class="hero">
+<div><h1>slpd.club</h1><p class="motto">不负此行，终抵群星</p><p id="clock"></p><p id="date"></p></div>
+<div class="chart"><svg viewBox="0 0 500 500" aria-hidden="true">
+<g stroke-opacity=".25"><circle class="draw" pathLength="1" cx="250" cy="250" r="90"/><circle class="draw" pathLength="1" cx="250" cy="250" r="155"/><circle class="draw" pathLength="1" cx="250" cy="250" r="220"/><path class="draw" pathLength="1" d="M250 8V492M8 250H492"/></g>
+<g class="ticks"><circle cx="250" cy="250" r="238" stroke-width="8" stroke-opacity=".3" stroke-dasharray="1 11.46"/></g>
+<path stroke="#c2a46d" fill="#c2a46d" d="M250 214Q254 246 286 250Q254 254 250 286Q246 254 214 250Q246 246 250 214Z"/>
+</svg></div>
+</section>
+<h2 id="sites">我的小站</h2><main>
+<a class="row" href="https://pvp.slpd.club/"><strong>角色大乱斗</strong><em>斗蛐蛐、PvE远征、沙盒</em><small>pvp.slpd.club</small></a>
+<a class="row" href="https://pk.slpd.club/"><strong>灯市对决</strong><em>3v3车轮战格斗</em><small>pk.slpd.club</small></a>
+<a class="row" href="https://star.slpd.club/"><strong>星灯决</strong><em>焰霜雷元素对战</em><small>star.slpd.club</small></a>
+<a class="row" href="https://card.slpd.club/"><strong>星轨天门</strong><em>新上线的卡牌站</em><small>card.slpd.club</small></a>
+<a class="row" href="http://zyj.slpd.club/"><strong>zyj</strong><em>娱乐小游戏合集，含十五号线大冒险</em><small>zyj.slpd.club</small></a>
+<a class="row" href="https://gal.slpd.club/"><strong>学院路物语</strong><em>校园 galgame 原版</em><small>gal.slpd.club</small></a>
+<a class="row" href="https://aigal.slpd.club/"><strong>学院路物语 AI版</strong><em>AI驱动剧情</em><small>aigal.slpd.club</small></a>
+<a class="row" href="https://board.slpd.club/"><strong>墨知</strong><em>AI助学白板</em><small>board.slpd.club</small></a>
+<a class="row" href="https://sky.slpd.club/"><strong>天空</strong><em>3D滚动天空</em><small>sky.slpd.club</small></a>
+</main><footer>YZG754</footer></div>
+<script>
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,rows=[...document.querySelectorAll('.row')],chart=$('.chart');
+function tick(){const d=new Date,z={timeZone:'Asia/Shanghai'};$('#clock').textContent=d.toLocaleTimeString('en-GB',{...z,hourCycle:'h23'});
+$('#date').textContent='北京时间，'+d.toLocaleDateString('zh-CN',{...z,year:'numeric',month:'long',day:'numeric',weekday:'long'})}
+tick();setInterval(tick,1000);
+const stars=rows.map((r,i)=>{const a=document.createElement('a'),s=document.createElement('span');a.className='star';a.href=r.href;s.textContent=r.querySelector('strong').textContent;a.setAttribute('aria-label',s.textContent);a.append(s);chart.append(a);
+r.onmouseenter=()=>a.classList.add('on');r.onmouseleave=()=>a.classList.remove('on');
+const k=i%3;return{a,rad:[18,31,44][k],v:[.05,.033,.022][k],ang:Math.floor(i/3)*2.094+k*.7}});
+const cv=$('#sky'),g=cv.getContext('2d');let W,H,dots,prev=0;
+function size(){const q=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*q;cv.height=H*q;g.setTransform(q,0,0,q,0,0);dots=Array.from({length:Math.min(170,W*H/7000)},()=>[Math.random()*W,Math.random()*H,Math.random()**3*1.4+.3,Math.random()*7])}
+addEventListener('resize',()=>{size();if(calm)frame(0)});size();
+function frame(t){const dt=Math.min((t-prev)/1000,.05);prev=t;g.clearRect(0,0,W,H);g.fillStyle='#e8e3d6';
+for(const[x,y,r,p]of dots){g.globalAlpha=.3+.4*Math.sin(t/1800+p)**2;g.beginPath();g.arc(x,(y-scrollY*r*.08%H+H)%H,r,0,7);g.fill()}
+const hold=chart.matches(':hover,:focus-within');
+for(const s of stars){if(!hold&&!calm)s.ang+=s.v*dt;s.a.style.left=50+s.rad*Math.cos(s.ang)+'%';s.a.style.top=50+s.rad*Math.sin(s.ang)+'%'}
+if(!calm)requestAnimationFrame(frame)}
+frame(0);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}));rows.forEach(r=>io.observe(r));
+</script></body></html>
